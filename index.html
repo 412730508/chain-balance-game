@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1422">
+  <meta name="description" content="鏈衡：一款關於美中無人機產業鏈布局的雙人策略卡牌遊戲。">
+  <title>鏈衡｜供應鏈策略卡牌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app" class="app">
+    <section id="startScreen" class="start-screen">
+      <div class="start-grid" aria-hidden="true"></div>
+      <header class="masthead">
+        <div class="brand-mark"><span></span><span></span><span></span><span></span></div>
+        <span>鏈衡 <i>／</i> SUPPLY CHAIN BALANCE</span>
+        <button class="text-button" id="openRules">遊戲規則</button>
+      </header>
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> 2 位玩家　·　6 回合　·　約 10 分鐘</p>
+          <h1>誰能替代誰，<br><em>誰就握有籌碼。</em></h1>
+          <p class="lede">以無人機產業鏈為棋盤，暗置卡牌、爭奪關鍵節點。<br>在集中效率與分散韌性之間，做出你的布局。</p>
+          <button class="primary-button" id="startGame">開始一局 <span class="button-shine"></span></button>
+          <p class="fine-print">同一台裝置雙人遊玩　／　無需註冊</p>
+        </div>
+        <div class="hero-art" aria-label="供應鏈節點網絡示意圖">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="network-line line-a"></div><div class="network-line line-b"></div>
+          <div class="network-line line-c"></div><div class="network-line line-d"></div>
+          <div class="network-line line-e"></div><div class="network-line line-f"></div>
+          <div class="network-node node-chip"><span>IC</span></div>
+          <div class="network-node node-build"><span>組</span></div>
+          <div class="network-node node-market"><span>市</span></div>
+          <div class="network-node node-data"><span>感</span></div>
+          <div class="network-node node-cell"><span>電</span></div>
+          <div class="art-label label-one">零組件</div>
+          <div class="art-label label-two">產能</div>
+          <div class="art-label label-three">市場</div>
+          <div class="art-caption">GLOBAL SUPPLY NETWORK <b>01—03</b></div>
+        </div>
+      </div>
+      <footer class="start-footer"><span>STRATEGY GAME / V.01</span><span>EFFICIENCY　·　RESILIENCE　·　DEPENDENCE</span></footer>
+    </section>
+
+    <section id="gameScreen" class="game-screen hidden">
+      <header class="game-header">
+        <button class="wordmark" id="homeButton" aria-label="回到主畫面"><span class="mini-mark">鏈</span><span>鏈衡<small>SUPPLY CHAIN BALANCE</small></span></button>
+        <div class="round-display">
+          <div class="round-copy"><span>ROUND</span><strong id="roundLabel">01 <i>/ 06</i></strong></div>
+          <div id="roundTrack" class="round-track" aria-label="回合進度"></div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" id="rulesButton" title="遊戲規則" aria-label="遊戲規則">i</button>
+          <button class="icon-button" id="resetButton" title="重新開始" aria-label="重新開始">↻</button>
+        </div>
+      </header>
+
+      <div class="status-bar" id="statusBar"></div>
+
+      <section class="board-wrap">
+        <div class="board-heading">
+          <div><span class="section-kicker">THE CONTEST</span><h2>供應鏈版圖</h2></div>
+          <p>區域分數即時更新　／　各取兩區者勝</p>
+        </div>
+        <div id="zones" class="zones"></div>
+      </section>
+
+      <section id="turnPanel" class="turn-panel"></section>
+      <section id="resultPanel" class="result-panel hidden"></section>
+      <section id="finishPanel" class="finish-panel hidden"></section>
+      <footer class="game-footer"><span>雙方資訊不完全　／　同時決策</span><span>課堂策略模型 · 牌面效果不代表真實戰略預測</span></footer>
+    </section>
+
+    <div id="passOverlay" class="pass-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="passTitle">
+      <div class="pass-card">
+        <div class="pass-emblem" id="passEmblem"></div>
+        <span class="section-kicker">PRIVATE HANDOFF</span>
+        <h2 id="passTitle">交接裝置</h2>
+        <p id="passCopy">請將裝置交給下一位玩家。<br>選牌期間，請勿讓對手查看手牌。</p>
+        <button class="primary-button" id="readyButton">我準備好了</button>
+        <button class="subtle-button" id="returnButton">回主畫面</button>
+      </div>
+    </div>
+
+    <div id="rulesModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+      <div class="modal-card">
+        <button class="modal-close" id="closeRules" aria-label="關閉">×</button>
+        <span class="section-kicker">HOW TO PLAY</span>
+        <h2 id="rulesTitle">規則一頁讀完</h2>
+        <div class="rules-grid">
+          <article><b>01　開局</b><p>選擇美國或中國，各自洗牌抽 3 張。每方牌庫 16 張，含零組件 5、產能 4、盟友 4、管制 3。</p></article>
+          <article><b>02　回合</b><p>共 6 回合。每回合能量依序為 1–6。第 2 回合開始時，各抽 1 張。每回合暗置 1 張牌與 1 個區域，再同時翻開。</p></article>
+          <article><b>03　區域加分</b><p>零組件牌在零組件區、產能牌在組裝區、盟友牌在市場區，各加 1 影響力。你在同區累積 3 張盟友牌，再加 2。</p></article>
+          <article><b>04　效果與勝負</b><p>管制牌會讓本區對手最高分且未免疫的牌 −2。六回合後逐區比較，拿下兩區者勝。若 1:1:1，總影響力較高者勝；再平手則均勢。</p></article>
+        </div>
+        <p class="rules-note">美國：每局一次，盟友牌額外 +2。中國：每局一次，零組件或產能牌額外 +2。額外分數記在該張牌上。</p>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
